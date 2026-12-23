@@ -1,0 +1,72 @@
+[
+  {
+    "file": "script.json",
+    "rule": "tts-speed",
+    "message": "TTS 속도 1.1 (1.25배속 필요)"
+  },
+  {
+    "file": "script.json",
+    "rule": "tts-voice",
+    "message": "TTS 음성 \"40s_male_calm_korean\" (긴급 앵커 하이톤 필요)"
+  },
+  {
+    "file": "script.json",
+    "rule": "bgm-ducking",
+    "message": "BGM 더킹 -22dB (-24dB 필요)"
+  },
+  {
+    "file": "script.json",
+    "rule": "bgm-style",
+    "message": "bgm_style 없음 (빠른 템포 긴장감 BGM 필요)"
+  },
+  {
+    "file": "script.json",
+    "rule": "ending-pinned-comment",
+    "message": "마지막 장면에 \"고정댓글 블로그 확인 유도\" 없음"
+  },
+  {
+    "file": "script.json",
+    "rule": "ending-loop",
+    "message": "마지막 장면에 \"첫 장면 무한 루프\" 없음"
+  },
+  {
+    "file": "script_01.json",
+    "rule": "tts-speed",
+    "message": "TTS 속도 1.1 (1.25배속 필요)"
+  },
+  {
+    "file": "script_01.json",
+    "rule": "tts-voice",
+    "message": "TTS 음성 \"40s_male_calm_korean\" (긴급 앵커 하이톤 필요)"
+  },
+  {
+    "file": "script_01.json",
+    "rule": "bgm-ducking",
+    "message": "BGM 더킹 -22dB (-24dB 필요)"
+  },
+  {
+    "file": "script_01.json",
+    "rule": "bgm-style",
+    "message": "bgm_style 없음 (빠른 템포 긴장감 BGM 필요)"
+  },
+  {
+    "file": "script_01.json",
+    "rule": "ending-pinned-comment",
+    "message": "마지막 장면에 \"고정댓글 블로그 확인 유도\" 없음"
+  },
+  {
+    "file": "script_01.json",
+    "rule": "ending-loop",
+    "message": "마지막 장면에 \"첫 장면 무한 루프\" 없음"
+  },
+  {
+    "file": "script_v2.json",
+    "rule": "ending-pinned-comment",
+    "message": "마지막 장면에 \"고정댓글 블로그 확인 유도\" 없음"
+  },
+  {
+    "file": "script_v2.json",
+    "rule": "ending-loop",
+    "message": "마지막 장면에 \"첫 장면 무한 루프\" 없음"
+  }
+]
