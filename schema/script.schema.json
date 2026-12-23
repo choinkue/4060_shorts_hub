@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shorts 기획 대본",
+  "description": "script*.json 공통 구조. 값의 가이드라인 적합성은 scripts/validate.mjs 가 검사한다.",
+  "type": "object",
+  "required": ["project", "episode", "meta", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "project": { "type": "string", "minLength": 1 },
+    "episode": { "type": "string", "pattern": "^[0-9]{2}_[a-z0-9_]+$" },
+    "meta": { "$ref": "#/$defs/meta" },
+    "scenes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/scene" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "meta": {
+      "type": "object",
+      "required": ["title", "duration_seconds", "aspect_ratio", "resolution", "fps", "audio"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "duration_seconds": { "type": "integer", "minimum": 1 },
+        "aspect_ratio": { "type": "string", "pattern": "^[0-9]+:[0-9]+$" },
+        "resolution": { "type": "string", "pattern": "^[0-9]+x[0-9]+$" },
+        "fps": { "type": "integer", "minimum": 1 },
+        "pacing": { "$ref": "#/$defs/text" },
+        "audio": { "$ref": "#/$defs/audio" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["tts_voice", "tts_speed", "bgm_ducking_db"],
+      "additionalProperties": false,
+      "properties": {
+        "tts_voice": { "$ref": "#/$defs/text" },
+        "tts_pitch": { "$ref": "#/$defs/text" },
+        "tts_speed": { "type": "number", "minimum": 0.5, "maximum": 2 },
+        "bgm_style": { "$ref": "#/$defs/text" },
+        "bgm_ducking_db": { "type": "number", "maximum": 0 }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "required": ["time", "headline_top", "headline_color", "narration", "visual_direction", "sfx"],
+      "oneOf": [{ "required": ["scene"] }, { "required": ["cut"] }],
+      "additionalProperties": false,
+      "properties": {
+        "scene": { "type": "integer", "minimum": 1 },
+        "cut": { "type": "integer", "minimum": 1 },
+        "time": { "type": "string", "pattern": "^[0-9]{2}:[0-5][0-9]-[0-9]{2}:[0-5][0-9]$" },
+        "headline_top": { "$ref": "#/$defs/text" },
+        "headline_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "narration": { "$ref": "#/$defs/text" },
+        "visual_direction": { "$ref": "#/$defs/text" },
+        "sfx": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+      }
+    }
+  }
+}
